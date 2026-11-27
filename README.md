@@ -183,6 +183,24 @@ Docker memasang PyTorch CPU dan library OpenCV. `api.py`, `test_ui.html`, dan `s
 
 Untuk Render, push kode beserta `src/models` ke repository, lalu buat Blueprint dari `render.yaml`. Health check memakai `/health/combined`; port mengikuti `PORT`. Konfigurasi sudah disiapkan; proyek belum dipublikasikan oleh perubahan ini.
 
+## Evaluasi foto ground truth eksternal
+
+Metadata 60 foto berada di `data/ground_truth_evaluation/metadata.csv`. Jalankan
+pemeriksaan awal kategori folder melalui dua model dan endpoint gabungan tanpa
+menyalakan server terpisah:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_ground_truth.py --allow-provisional
+```
+
+Jika API sudah berjalan, tambahkan `--api-url http://127.0.0.1:8000`. Hasil per
+foto, confusion matrix kehadiran per kelas, exact match, JSON, dan gambar prediksi
+disimpan ke folder run baru di `data/ground_truth_results/`. Label awal masih
+`provisional`; setelah diperiksa dan diubah menjadi `verified`, jalankan tanpa
+`--allow-provisional`. Evaluator ini mengukur kehadiran kelas per gambar. Evaluasi
+lokasi dan mAP memerlukan anotasi bbox. Lihat [panduan evaluasi](docs/ground_truth_evaluation.md)
+untuk langkah lengkap dan arti hasil.
+
 ## Pengujian
 
 ```powershell
